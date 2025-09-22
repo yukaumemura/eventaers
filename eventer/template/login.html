@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">ログイン</li>
+{% endblock %}
+{% block content %}
+<!-- Bootstrapヘッダー -->
+<header class="mb-4">
+  <div class="bg-primary text-white py-3 px-4 rounded-top">
+    <h2 class="mb-0">ログイン</h2>
+  </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white">
+        <h2 class="mb-0 fs-4">ログイン</h2>
+      </div>
+      <div class="card-body">
+        <form method="post">
+  <div class="mb-3">
+    <label for="username" class="form-label">ユーザー名</label>
+    <div class="input-group">
+      <input type="text" class="form-control" id="username" name="username" required placeholder="ユーザー名を入力">
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">パスワード</label>
+    <div class="input-group">
+      <input type="password" class="form-control" id="password" name="password" required placeholder="パスワードを入力">
+    </div>
+  </div>
+  <!-- Bootstrapフッター -->
+  <div class="d-grid mt-4">
+    <button type="submit" class="btn btn-primary btn-lg">ログイン</button>
+  </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-4 text-center">
+  <a href="{{ url_for('register') }}" class="link-primary me-3">会員登録はこちら</a>
+  <a href="{{ url_for('password_change') }}" class="link-secondary">パスワード変更</a>
+</div>
+{% endblock %}

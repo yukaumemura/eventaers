@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item"><a href="{{ url_for('eventer_venue_list') }}">会場一覧</a></li>
+  <li class="breadcrumb-item active" aria-current="page">新規会場登録</li>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-12">
+    <div class="card shadow-sm" style="max-width:100vw; margin:auto;">
+      <div class="card-header bg-primary text-white">
+  <h2 class="mb-0 fs-4">新規会場登録</h2>
+      </div>
+      <div class="card-body">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <form method="post" enctype="multipart/form-data">
+          <div class="row">
+            <div class="col-md-6">
+              <!-- 左カラム -->
+              <div class="mb-3">
+                <label class="form-label">会場カテゴリ</label>
+                <div class="input-group">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="cat_large" name="category" value="large">
+                    <label class="form-check-label" for="cat_large">大規模（ドーム・スタジアム・アリーナ）</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="cat_medium" name="category" value="medium">
+                    <label class="form-check-label" for="cat_medium">中規模（ホール・市民会館・講堂）</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="cat_small" name="category" value="small">
+                    <label class="form-check-label" for="cat_small">小規模（貸し会議室・ライブハウス等）</label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="name" class="form-label">会場名</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="name" name="name" required placeholder="会場名を入力">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="zip" class="form-label">郵便番号</label>
+                <div class="input-group">
+                  <span class="input-group-text">〒</span>
+                  <input type="text" class="form-control" id="zip" name="zip" maxlength="8" placeholder="例：460-0008">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="prefecture" class="form-label">都道府県</label>
+                <div class="input-group">
+                  <select class="form-select" id="prefecture" name="prefecture" required>
+                    <option value="">選択してください</option>
+                    <option value="北海道">北海道</option>
+                    <option value="青森県">青森県</option>
+                    <option value="岩手県">岩手県</option>
+                    <option value="宮城県">宮城県</option>
+                    <option value="秋田県">秋田県</option>
+                    <option value="山形県">山形県</option>
+                    <option value="福島県">福島県</option>
+                    <option value="茨城県">茨城県</option>
+                    <option value="栃木県">栃木県</option>
+                    <option value="群馬県">群馬県</option>
+                    <option value="埼玉県">埼玉県</option>
+                    <option value="千葉県">千葉県</option>
+                    <option value="東京都">東京都</option>
+                    <option value="神奈川県">神奈川県</option>
+                    <option value="新潟県">新潟県</option>
+                    <option value="富山県">富山県</option>
+                    <option value="石川県">石川県</option>
+                    <option value="福井県">福井県</option>
+                    <option value="山梨県">山梨県</option>
+                    <option value="長野県">長野県</option>
+                    <option value="岐阜県">岐阜県</option>
+                    <option value="静岡県">静岡県</option>
+                    <option value="愛知県">愛知県</option>
+                    <option value="三重県">三重県</option>
+                    <option value="滋賀県">滋賀県</option>
+                    <option value="京都府">京都府</option>
+                    <option value="大阪府">大阪府</option>
+                    <option value="兵庫県">兵庫県</option>
+                    <option value="奈良県">奈良県</option>
+                    <option value="和歌山県">和歌山県</option>
+                    <option value="鳥取県">鳥取県</option>
+                    <option value="島根県">島根県</option>
+                    <option value="岡山県">岡山県</option>
+                    <option value="広島県">広島県</option>
+                    <option value="山口県">山口県</option>
+                    <option value="徳島県">徳島県</option>
+                    <option value="香川県">香川県</option>
+                    <option value="愛媛県">愛媛県</option>
+                    <option value="高知県">高知県</option>
+                    <option value="福岡県">福岡県</option>
+                    <option value="佐賀県">佐賀県</option>
+                    <option value="長崎県">長崎県</option>
+                    <option value="熊本県">熊本県</option>
+                    <option value="大分県">大分県</option>
+                    <option value="宮崎県">宮崎県</option>
+                    <option value="鹿児島県">鹿児島県</option>
+                    <option value="沖縄県">沖縄県</option>
+                  </select>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="city" class="form-label">市区町村</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="city" name="city" placeholder="例：名古屋市中区">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="address" class="form-label">それ以降の住所</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="address" name="address" placeholder="例：栄1-1-1 ○○ビル3F">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="start_datetime" class="form-label">使用開始日時</label>
+                <div class="input-group">
+                  <input type="datetime-local" class="form-control" id="start_datetime" name="start_datetime">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="end_datetime" class="form-label">使用終了日時</label>
+                <div class="input-group">
+                  <input type="datetime-local" class="form-control" id="end_datetime" name="end_datetime">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="contact_tel" class="form-label">責任者TEL</label>
+                <div class="input-group">
+                  <input type="tel" class="form-control" id="contact_tel" name="contact_tel" placeholder="例：090-1234-5678">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="contact_email" class="form-label">責任者メールアドレス</label>
+                <div class="input-group">
+                  <input type="email" class="form-control" id="contact_email" name="contact_email" placeholder="例：sample@example.com">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="image" class="form-label">会場外観画像</label>
+                <div class="input-group mb-2">
+                  <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                </div>
+                <div>
+                  {% if venue and venue.image_path %}
+                    <img src="{{ url_for('static', filename=venue.image_path) }}" alt="会場外観画像" class="img-thumbnail" style="max-width: 300px;">
+                  {% else %}
+                    <img src="{{ url_for('static', filename='image.png') }}" alt="未登録時の外観サンプル" class="img-thumbnail" style="max-width: 300px;">
+                  {% endif %}
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="price" class="form-label">資料・料金</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="price" name="price" placeholder="例：10万円/日～">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <!-- 右カラム -->
+              <div class="mb-3">
+                <label for="capacity" class="form-label">収容人数</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="capacity" name="capacity" min="1" placeholder="例：5000">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="entrance_size" class="form-label">搬入口サイズ</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="entrance_size" name="entrance_size" placeholder="例：高さ4m×幅5m">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="stage_plan" class="form-label">舞台図面（PDF等）</label>
+                <div class="input-group">
+                  <input type="file" class="form-control" id="stage_plan" name="stage_plan" accept=".pdf,.jpg,.png,.jpeg">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="security" class="form-label">警備体制</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="security" name="security" placeholder="例：警備員10名常駐など">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="insurance" class="form-label">保険条件</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="insurance" name="insurance" placeholder="例：施設賠償責任保険加入必須など">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="station" class="form-label">最寄り駅名</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="station" name="station" placeholder="例：名古屋駅">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="busstop" class="form-label">最寄りバス停名</label>
+                <div class="input-group">
+                  <input type="text" class="form-control" id="busstop" name="busstop" placeholder="例：名古屋駅前バス停">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="waiting_rooms" class="form-label">控室数</label>
+                <div class="input-group">
+                  <input type="number" class="form-control" id="waiting_rooms" name="waiting_rooms" min="0" placeholder="例：5">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">プロジェクター</label>
+                <div class="input-group">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="projector_yes" name="projector" value="yes">
+                    <label class="form-check-label" for="projector_yes">あり</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="projector_no" name="projector" value="no">
+                    <label class="form-check-label" for="projector_no">なし</label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">飲食可否</label>
+                <div class="input-group">
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="food_ok" name="food" value="ok">
+                    <label class="form-check-label" for="food_ok">可</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="checkbox" id="food_ng" name="food" value="ng">
+                    <label class="form-check-label" for="food_ng">不可</label>
+                  </div>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="note" class="form-label">備考</label>
+                <div class="input-group">
+                  <textarea class="form-control" id="note" name="note" rows="2" placeholder="その他特記事項"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">保存</button>
+          <a href="/eventer/venue_list" class="btn btn-secondary w-100 mt-2">キャンセル</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

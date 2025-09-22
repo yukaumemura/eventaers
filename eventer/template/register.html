@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">会員登録</li>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h2 class="mb-0 fs-4">会員登録（二段階認証）</h2>
+      </div>
+      <div class="card-body">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <form method="post">
+          <div class="mb-3">
+            <label for="username" class="form-label">ユーザー名</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="username" name="username" required placeholder="ユーザー名を入力">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="email" class="form-label">メールアドレス</label>
+            <div class="input-group">
+              <input type="email" class="form-control" id="email" name="email" required placeholder="メールアドレスを入力">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="password" class="form-label">パスワード</label>
+            <div class="input-group">
+              <input type="password" class="form-control" id="password" name="password" required placeholder="パスワードを入力">
+            </div>
+          </div>
+          <div class="mb-3">
+            <label for="code" class="form-label">認証コード</label>
+            <div class="input-group">
+              <input type="text" class="form-control" id="code" name="code" placeholder="認証コードを入力">
+              <button type="button" class="btn btn-outline-secondary">認証コード送信</button>
+            </div>
+          </div>
+          <div class="d-grid mt-4">
+            <button type="submit" class="btn btn-success btn-lg">登録</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

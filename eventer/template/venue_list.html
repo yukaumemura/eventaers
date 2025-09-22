@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">会場一覧</li>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">会場一覧</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<a href="/eventer/venue_new" class="btn btn-primary mb-3">新規会場登録</a>
+<table class="table table-striped bg-white rounded shadow-sm">
+  <thead>
+    <tr>
+      <th>会場名</th>
+      <th>住所</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for v in venues %}
+    <tr>
+      <td>{{ v.name }}</td>
+      <td>{{ v.address }}</td>
+      <td><a href="/eventer/venue_edit/{{ v.id }}" class="btn btn-sm btn-outline-secondary">編集</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="3">会場がありません。</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

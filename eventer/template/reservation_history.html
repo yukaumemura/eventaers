@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">予約履歴</li>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">イベント予約履歴</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<p>あなたが予約したイベントの一覧です。</p>
+<ul class="list-group mb-4">
+  {% for r in reservations %}
+    <li class="list-group-item">{{ r.title }} - {{ r.date }}</li>
+  {% else %}
+    <li class="list-group-item">予約履歴はありません。</li>
+  {% endfor %}
+</ul>
+{% endblock %}

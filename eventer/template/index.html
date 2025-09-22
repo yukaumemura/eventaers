@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">ホーム</li>
+{% endblock %}
+{% block content %}
+<h1 class="mb-4">イベントマッチングサービス</h1>
+<p>イベントを探す・参加する・主催するためのWebサービスです。</p>
+<div class="row mt-4">
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">イベント一覧</h5>
+        <p class="card-text">開催予定・募集中のイベントを検索・閲覧できます。</p>
+        <a href="/eventer/events" class="btn btn-primary">イベントを探す</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card mb-3">
+      <div class="card-body">
+        <h5 class="card-title">イベント主催</h5>
+        <p class="card-text">自分でイベントを新規作成・主催できます。</p>
+        <a href="/eventer/host" class="btn btn-success">イベントを主催する</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item"><a href="{{ url_for('eventer_events') }}">イベント一覧</a></li>
+  <li class="breadcrumb-item active" aria-current="page">イベント作成/編集</li>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">イベント主催（新規作成・編集）</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<form method="post" class="p-4 rounded shadow-sm bg-white">
+  <div class="mb-3">
+    <label for="title" class="form-label">タイトル</label>
+    <div class="input-group">
+      <input type="text" class="form-control" id="title" name="title" value="{{ event.title if event else '' }}" required placeholder="イベント名を入力">
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="date" class="form-label">日付</label>
+    <div class="input-group">
+      <input type="date" class="form-control" id="date" name="date" value="{{ event.date if event else '' }}" required>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="venue_id" class="form-label">会場</label>
+    <div class="input-group">
+      <select class="form-select" id="venue_id" name="venue_id">
+        {% for v in venues %}
+          <option value="{{ v.id }}" {% if event and event.venue_id == v.id %}selected="selected"{% endif %}>{{ v.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label for="description" class="form-label">説明</label>
+    <div class="input-group">
+      <textarea class="form-control" id="description" name="description" rows="4" placeholder="イベントの説明を入力">{{ event.description if event else '' }}</textarea>
+    </div>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">保存</button>
+  <a href="/eventer/events" class="btn btn-secondary w-100 mt-2">キャンセル</a>
+</form>
+{% endblock %}

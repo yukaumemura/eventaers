@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item"><a href="{{ url_for('eventer_events') }}">イベント一覧</a></li>
+  <li class="breadcrumb-item"><a href="{{ url_for('eventer_event_detail', event_id=event.id) }}">イベント詳細</a></li>
+  <li class="breadcrumb-item active" aria-current="page">予約</li>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">イベント予約</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<p>「{{ event.title }}」に参加予約しますか？</p>
+<form method="post" class="p-4 rounded shadow-sm bg-white">
+  <!-- 予約フォームにインプットグループを適用（内容に応じて追加） -->
+  <div class="input-group mb-3">
+    <span class="input-group-text">イベント</span>
+    <input type="text" class="form-control" value="{{ event.title }}" readonly>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">予約する</button>
+  <a href="/eventer/events/{{ event.id }}" class="btn btn-secondary w-100 mt-2">キャンセル</a>
+</form>
+{% endblock %}

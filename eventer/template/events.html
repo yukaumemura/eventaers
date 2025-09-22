@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item active" aria-current="page">イベント一覧</li>
+{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <h2 class="mb-4">イベント一覧</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  <p>開催予定・募集中のイベントを検索・閲覧できます。</p>
+  <table class="table table-striped bg-white rounded shadow-sm">
+    <thead>
+      <tr>
+        <th>タイトル</th>
+        <th>日付</th>
+        <th>会場</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for event in events %}
+      <tr>
+        <td>{{ event.title }}</td>
+        <td>{{ event.date }}</td>
+        <td>{{ event.venue }}</td>
+        <td><a href="/eventer/events/{{ event.id }}" class="btn btn-sm btn-outline-primary">詳細</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">イベントがありません。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

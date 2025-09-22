@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+{% extends 'base.html' %}
+{% block breadcrumb %}
+  {{ super() }}
+  <li class="breadcrumb-item"><a href="{{ url_for('eventer_events') }}">イベント一覧</a></li>
+  <li class="breadcrumb-item active" aria-current="page">イベント詳細</li>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">{{ event.title }}</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<p><strong>日付:</strong> {{ event.date }}<br>
+<strong>会場:</strong> {{ event.venue.name if event.venue else '' }}</p>
+<p>{{ event.description }}</p>
+<a href="/eventer/events" class="btn btn-secondary">一覧に戻る</a>
+{% endblock %}
